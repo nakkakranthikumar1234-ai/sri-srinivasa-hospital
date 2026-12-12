@@ -7,7 +7,7 @@ Static HTML/CSS/JS site. No build step.
 - `style.css` – design tokens at the top (colours, fonts)
 - Videos: edit the "videos" section in `index.html` (comment inside explains how to add one).
 - `main.js` – mobile menu, open/closed status, form validation + WhatsApp hand-off
-- repository root – `logo.png` and hospital photos (JPG). Everything sits in the root, and `index.html` loads `style.css`, `main.js`, `logo.png` and the photos by plain file name.
+- repository root – `logo.png` (logo with hospital name), `favicon.png` (browser-tab icon) and hospital photos (JPG). Everything sits in the root, and `index.html` loads `style.css`, `main.js`, `logo.png` and the photos by plain file name.
 
 ## Run locally
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
