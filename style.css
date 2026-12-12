@@ -1,0 +1,92 @@
+/* Sri Srinivasa Hospital – styles
+   Tokens first; edit colours/fonts here only. */
+:root{
+  --ink:#10303a; --teal:#0d6b6e; --teal-dark:#094b4e; --mint:#e4f1ee;
+  --paper:#f8fbfa; --red:#c4303b; --line:#cfe0dc; --muted:#4d6268;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Noto Sans","Noto Sans Telugu",system-ui,sans-serif;
+  --gutter:clamp(16px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;width:100%;overflow-x:hidden}
+body{font:16px/1.65 var(--sans);color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:var(--teal-dark)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{width:100%;max-width:none;margin:0;padding:0 var(--gutter)}
+section{padding:64px 0}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:600}
+h1{font-size:clamp(2.2rem,5.5vw,3.6rem)}
+h2{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:18px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{max-width:64ch}
+.alt{background:var(--mint)}
+.btn{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;font:600 1rem var(--sans)}
+.btn:hover{background:var(--teal-dark)}
+.btn.ghost{background:transparent;color:var(--teal-dark)}
+.btn.ghost:hover{background:var(--mint)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:48px;width:auto}
+nav ul{display:flex;gap:22px;list-style:none;padding:0}
+nav a{text-decoration:none;color:var(--ink);font-size:.95rem}
+nav a:hover{color:var(--red)}
+.menu{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:inherit}
+.call{padding:8px 16px}
+
+/* hero */
+.hero{padding:48px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero p.lead{font-size:1.1rem;margin:18px 0 26px;color:var(--muted)}
+.status{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font-weight:600;margin-bottom:20px}
+.dot{width:10px;height:10px;border-radius:50%;background:#999}
+.status.open .dot{background:#1f9d55}.status.closed .dot{background:var(--red)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{justify-self:end;width:100%;max-width:440px;border-radius:6px;overflow:hidden;border:6px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.hero img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* content */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.doctor{display:flex;gap:24px;align-items:center}
+.doctor img{width:150px;height:150px;border-radius:50%;object-fit:cover;flex:none;border:4px solid #fff}
+.note{font-size:.9rem;color:var(--muted);margin-top:12px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+.list>div{border-top:3px solid var(--teal);padding-top:12px}
+.list p{font-size:.95rem}
+ul.plain{padding-left:20px}ul.plain li{margin-bottom:6px}
+table{border-collapse:collapse;width:100%;max-width:520px;background:#fff}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font-weight:600;width:38%}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.gallery img{width:100%;height:320px;object-fit:cover;border-radius:6px}
+.gallery figcaption{font-size:.9rem;color:var(--muted);margin-top:6px}
+details{border-bottom:1px solid var(--line);padding:14px 0;max-width:760px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:8px}
+
+/* form */
+form{display:grid;gap:14px;max-width:460px}
+label{font-weight:600;font-size:.95rem}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #9bb5b0;border-radius:6px;font:inherit;background:#fff}
+.err{color:var(--red);font-size:.85rem;min-height:1.1em;display:block;font-weight:400}
+.emergency{background:#fff;border-left:5px solid var(--red);padding:14px 18px;margin-top:20px;max-width:460px;font-size:.95rem}
+
+footer{background:var(--ink);color:#d7e5e2;padding:28px 0;font-size:.9rem}
+footer a{color:#fff}
+.wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#1f9d55;color:#fff;border-radius:999px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+
+@media (max-width:760px){
+  .hero .wrap,.two{grid-template-columns:1fr}
+  .hero figure{justify-self:start;max-width:300px}
+  .menu{display:block}
+  nav{position:absolute;top:64px;left:0;right:0;background:var(--paper);border-bottom:1px solid var(--line);display:none;padding:12px var(--gutter)}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:12px}
+  .call{display:none}
+  .doctor{flex-direction:column;align-items:flex-start}
+  section{padding:44px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
