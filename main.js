@@ -1,7 +1,7 @@
 // Sri Srinivasa Hospital – site behaviour
 (function () {
   "use strict";
-  var WA = "918818220889"; // clinic WhatsApp number (country code + number)
+  var WA = "7013037907"; // clinic WhatsApp number (country code + number)
 
   // Mobile menu
   var btn = document.querySelector(".menu"), nav = document.getElementById("nav");
