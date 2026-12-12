@@ -31,8 +31,8 @@ header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1p
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;text-decoration:none}
 .brand img{height:48px;width:auto}
-nav ul{display:flex;gap:22px;list-style:none;padding:0}
-nav a{text-decoration:none;color:var(--ink);font-size:.95rem}
+nav ul{display:flex;gap:clamp(10px,1.5vw,22px);list-style:none;padding:0}
+nav a{text-decoration:none;color:var(--ink);font-size:clamp(.82rem,1.2vw,.95rem)}
 nav a:hover{color:var(--red)}
 .menu{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:inherit}
 .call{padding:8px 16px}
@@ -66,6 +66,15 @@ th{font-weight:600;width:38%}
 details{border-bottom:1px solid var(--line);padding:14px 0;max-width:760px}
 summary{cursor:pointer;font-weight:600}
 details p{margin-top:8px}
+
+/* videos */
+.vlead{margin-bottom:24px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.video .frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video figcaption{font-size:.9rem;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn.yt{background:#c4303b;border-color:#c4303b}
+.btn.yt:hover{background:#9f2530}
 
 /* form */
 form{display:grid;gap:14px;max-width:460px}
