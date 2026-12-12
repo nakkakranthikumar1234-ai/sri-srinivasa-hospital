@@ -57,7 +57,20 @@
       </div>
       <p class="note">Rated about 4.8 out of 5 on Google by 460+ reviewers.</p>
     </div>
-    <figure><img src="hospital-exterior.jpg" width="335" height="597" alt="Entrance of Srinivasa Diagnostic Centre and Polyclinic, Tadepalligudem"></figure>
+    <!-- HERO SLIDESHOW: photos change automatically one after another in a loop.
+         TO ADD A PHOTO: upload it to the repository root and add one more <img class="slide" ...> line below. -->
+    <figure class="slideshow" aria-roledescription="carousel" aria-label="Photos of Dr. T. Srinivasa Rao and Sri Srinivasa Hospital">
+      <div class="slides">
+        <img class="slide is-active" src="dr-srinivasa-rao.jpg" width="225" height="225" alt="Dr. T. Srinivasa Rao" style="object-position:center 20%">
+        <img class="slide" src="hospital-exterior.jpg" width="335" height="597" alt="Entrance of Srinivasa Diagnostic Centre and Polyclinic, Tadepalligudem" style="object-position:center" loading="lazy">
+        <img class="slide" src="waiting-hall.jpg" width="545" height="563" alt="Air-conditioned hall with seating for patients" style="object-position:center" loading="lazy">
+        <img class="slide" src="photo1.jpg" width="800" height="600" alt="Reception" style="object-position:center" loading="lazy">
+        <img class="slide" src="photo2.jpg" width="800" height="600" alt="Waiting hall" style="object-position:center" loading="lazy">
+        <img class="slide" src="photo3.jpg" width="800" height="600" alt="Doctor's check-up room" style="object-position:center" loading="lazy">
+        <img class="slide" src="photo4.jpg" width="800" height="600" alt="Hospital entrance" style="object-position:center" loading="lazy">
+      </div>
+      <div class="dots" role="group" aria-label="Choose photo"></div>
+    </figure>
   </div>
 </section>
 

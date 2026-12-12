@@ -1,7 +1,7 @@
 // Sri Srinivasa Hospital – site behaviour
 (function () {
   "use strict";
-  var WA = "7013037907"; // clinic WhatsApp number (country code + number)
+  var WA = "918818220889"; // clinic WhatsApp number (country code + number)
 
   // Mobile menu
   var btn = document.querySelector(".menu"), nav = document.getElementById("nav");
@@ -46,4 +46,30 @@
       (form.reason.value.trim() ? "\nReason: " + form.reason.value.trim() : "");
     window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
   });
+  // Hero slideshow: changes photo every 4.5 seconds in a loop.
+  // Pauses on hover/keyboard focus; stays still if the visitor prefers reduced motion.
+  var show = document.querySelector(".slideshow");
+  if (show) {
+    var slides = show.querySelectorAll(".slide"), dotsBox = show.querySelector(".dots"), cur = 0, timer = null, dots = [];
+    var go = function (n) {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === cur); });
+      dots.forEach(function (d, i) { d.setAttribute("aria-current", i === cur ? "true" : "false"); });
+    };
+    slides.forEach(function (s, i) {
+      var d = document.createElement("button");
+      d.type = "button"; d.setAttribute("aria-label", "Show photo " + (i + 1));
+      d.addEventListener("click", function () { go(i); });
+      dotsBox.appendChild(d); dots.push(d);
+    });
+    var stop = function () { clearInterval(timer); timer = null; };
+    var start = function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || timer) return;
+      timer = setInterval(function () { go(cur + 1); }, 4500);
+    };
+    show.addEventListener("mouseenter", stop); show.addEventListener("mouseleave", start);
+    show.addEventListener("focusin", stop); show.addEventListener("focusout", start);
+    document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+    go(0); start();
+  }
 })();
