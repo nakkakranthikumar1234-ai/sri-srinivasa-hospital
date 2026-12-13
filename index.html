@@ -12,7 +12,8 @@
 <meta name="theme-color" content="#0d6b6e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Telugu:wght@400;600&display=swap" rel="stylesheet">
+<!-- Telugu fonts: Google Fonts only downloads the Telugu files when Telugu text is actually shown. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Serif+Telugu:wght@600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
@@ -25,19 +26,21 @@
 </script>
 </head>
 <body>
+<!-- LANGUAGE SWITCH: every translatable text carries data-i18n="key" (or data-i18n-attr="attribute:key").
+     The English text stays right here in the HTML. The Telugu text lives in lang.js under the same key. -->
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="Sri Srinivasa Hospital, home"><img src="logo.png" width="900" height="151" alt="Sri Srinivasa Hospital"></a>
-    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" aria-label="Main">
+    <a class="brand" href="#top" data-i18n-attr="aria-label:brandLabel" aria-label="Sri Srinivasa Hospital, home"><img id="brandLogo" src="logo.png" width="900" height="151" alt="Sri Srinivasa Hospital" data-i18n-attr="alt:brandAlt" data-src-te="telugu-logo.jpg" data-w-te="1200" data-h-te="290"></a>
+    <button class="menu" aria-expanded="false" aria-controls="nav" data-i18n="menu">Menu</button>
+    <nav id="nav" aria-label="Main" data-i18n-attr="aria-label:navLabel">
       <ul>
-        <li><a href="#about">About</a></li><li><a href="#doctor">Doctor</a></li>
-        <li><a href="#services">Services</a></li><li><a href="#facilities">Facilities</a></li>
-        <li><a href="#timings">Timings</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#videos">Videos</a></li>
-        <li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-i18n="navAbout">About</a></li><li><a href="#doctor" data-i18n="navDoctor">Doctor</a></li>
+        <li><a href="#services" data-i18n="navServices">Services</a></li><li><a href="#facilities" data-i18n="navFacilities">Facilities</a></li>
+        <li><a href="#timings" data-i18n="navTimings">Timings</a></li><li><a href="#gallery" data-i18n="navGallery">Gallery</a></li><li><a href="#videos" data-i18n="navVideos">Videos</a></li>
+        <li><a href="#faq" data-i18n="navFaq">FAQ</a></li><li><a href="#contact" data-i18n="navContact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn call" href="tel:7013037907">Call 7013037907</a>
+    <a class="btn call" href="tel:7013037907" data-i18n="callBtn">Call 7013037907</a>
   </div>
 </header>
 
@@ -45,31 +48,31 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="hospital-name">Sri Srinivasa Hospital<span>Ambedkar Nagar, Tadepalligudem &middot; Serving patients since 2000</span></p>
+      <p class="hospital-name" data-i18n="heroName">Sri Srinivasa Hospital<span>Ambedkar Nagar, Tadepalligudem &middot; Serving patients since 2000</span></p>
       <p class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Checking clinic hours…</span></p>
-      <h1>General medicine and diabetes care in Tadepalligudem</h1>
-      <p class="lead">A trusted outpatient hospital opposite the bus stand on KN Road, with on-site lab and X-ray. Serving patients since 2000.</p>
+      <h1 data-i18n="h1">General medicine and diabetes care in Tadepalligudem</h1>
+      <p class="lead" data-i18n="lead">A trusted outpatient hospital opposite the bus stand on KN Road, with on-site lab and X-ray. Serving patients since 2000.</p>
       <div class="actions">
-        <a class="btn" href="#contact">Request an appointment</a>
-        <a class="btn ghost" href="tel:7013037907">Call the clinic</a>
-        <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=16.8190763,81.5216801" target="_blank" rel="noopener">Get directions</a>
-        <a class="btn ghost" href="#videos">Watch our videos</a>
+        <a class="btn" href="#contact" data-i18n="btnAppt">Request an appointment</a>
+        <a class="btn ghost" href="tel:7013037907" data-i18n="btnCallClinic">Call the clinic</a>
+        <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=16.8190763,81.5216801" target="_blank" rel="noopener" data-i18n="btnDirections">Get directions</a>
+        <a class="btn ghost" href="#videos" data-i18n="btnVideos">Watch our videos</a>
       </div>
-      <p class="note">Rated about 4.8 out of 5 on Google by 460+ reviewers.</p>
+      <p class="note" data-i18n="rating">Rated about 4.8 out of 5 on Google by 460+ reviewers.</p>
     </div>
     <!-- HERO SLIDESHOW: photos change automatically one after another in a loop.
          TO ADD A PHOTO: upload it to the repository root and add one more <img class="slide" ...> line below. -->
-    <figure class="slideshow" aria-roledescription="carousel" aria-label="Photos of Dr. T. Srinivasa Rao and Sri Srinivasa Hospital">
+    <figure class="slideshow" aria-roledescription="carousel" aria-label="Photos of Dr. T. Srinivasa Rao and Sri Srinivasa Hospital" data-i18n-attr="aria-label:slideshowLabel">
       <div class="slides">
-        <img class="slide is-active" src="hospital-exterior.jpg" width="225" height="225" alt="Dr. T. Srinivasa Rao" style="object-position:center 20%">
-        <img class="slide" src="Hospital-Outside.jpg" width="800" height="600" alt="Hospital-Outside" style="object-position:center" loading="lazy">
-        <img class="slide" src="waiting-hall.jpg" width="545" height="563" alt="Air-conditioned hall with seating for patients" style="object-position:center" loading="lazy">
-        <img class="slide" src="photo1.jpg" width="800" height="600" alt="Reception" style="object-position:center" loading="lazy">
-        <img class="slide" src="photo2.jpg" width="800" height="600" alt="Waiting hall" style="object-position:center" loading="lazy">
-        <img class="slide" src="photo3.jpg" width="800" height="600" alt="Doctor's check-up room" style="object-position:center" loading="lazy">
-        <img class="slide" src="photo4.jpg" width="800" height="600" alt="Hospital entrance" style="object-position:center" loading="lazy">
+        <img class="slide is-active" src="hospital-exterior.jpg" width="225" height="225" alt="Dr. T. Srinivasa Rao" data-i18n-attr="alt:altDoctor" style="object-position:center 20%">
+        <img class="slide" src="Hospital-Outside.jpg" width="800" height="600" alt="Hospital-Outside" data-i18n-attr="alt:altOutside" style="object-position:center" loading="lazy">
+        <img class="slide" src="waiting-hall.jpg" width="545" height="563" alt="Air-conditioned hall with seating for patients" data-i18n-attr="alt:altHall" style="object-position:center" loading="lazy">
+        <img class="slide" src="photo1.jpg" width="800" height="600" alt="Reception" data-i18n-attr="alt:altReception" style="object-position:center" loading="lazy">
+        <img class="slide" src="photo2.jpg" width="800" height="600" alt="Waiting hall" data-i18n-attr="alt:altWaiting" style="object-position:center" loading="lazy">
+        <img class="slide" src="photo3.jpg" width="800" height="600" alt="Doctor's check-up room" data-i18n-attr="alt:altCheckup" style="object-position:center" loading="lazy">
+        <img class="slide" src="photo4.jpg" width="800" height="600" alt="Hospital entrance" data-i18n-attr="alt:altEntrance" style="object-position:center" loading="lazy">
       </div>
-      <div class="dots" role="group" aria-label="Choose photo"></div>
+      <div class="dots" role="group" aria-label="Choose photo" data-i18n-attr="aria-label:dotsLabel"></div>
     </figure>
   </div>
 </section>
@@ -77,26 +80,26 @@
 <section id="about" class="alt">
   <div class="wrap two">
     <div>
-      <h2>About the hospital</h2>
-      <p>Sri Srinivasa Hospital has served Tadepalligudem and nearby towns since 2000, more than 26 years. It is a general medicine and outpatient facility, known locally for attentive consultations and straightforward treatment.</p>
+      <h2 data-i18n="aboutH">About the hospital</h2>
+      <p data-i18n="aboutP">Sri Srinivasa Hospital has served Tadepalligudem and nearby towns since 2000, more than 26 years. It is a general medicine and outpatient facility, known locally for attentive consultations and straightforward treatment.</p>
     </div>
     <div>
-      <h3>Please note</h3>
-      <p>This is a clinic-hours hospital, not a 24-hour emergency or trauma centre. Waiting times can be longer at busy periods, so calling ahead helps.</p>
+      <h3 data-i18n="noteH">Please note</h3>
+      <p data-i18n="noteP">This is a clinic-hours hospital, not a 24-hour emergency or trauma centre. Waiting times can be longer at busy periods, so calling ahead helps.</p>
     </div>
   </div>
 </section>
 
 <section id="doctor">
   <div class="wrap">
-    <h2>Our doctor</h2>
+    <h2 data-i18n="docH">Our doctor</h2>
     <div class="doctor">
-      <img src="dr-srinivasa-rao.jpg" width="225" height="225" alt="Dr. T. Srinivasa Rao" loading="lazy">
+      <img src="dr-srinivasa-rao.jpg" width="225" height="225" alt="Dr. T. Srinivasa Rao" data-i18n-attr="alt:altDoctor" loading="lazy">
       <div>
-        <h3>Dr. T. Srinivasa Rao</h3>
-        <p><strong>MBBS, MD (General Medicine)</strong></p>
-        <p>General medicine, internal medicine and diabetology, with long experience in lifestyle and chronic conditions.</p>
-        <p class="note">Visiting specialists are not listed publicly. Call ahead to ask whether a specific consultant is available.</p>
+        <h3 data-i18n="docName">Dr. T. Srinivasa Rao</h3>
+        <p data-i18n="docQual"><strong>MBBS, MD (General Medicine)</strong></p>
+        <p data-i18n="docP">General medicine, internal medicine and diabetology, with long experience in lifestyle and chronic conditions.</p>
+        <p class="note" data-i18n="docNote">Visiting specialists are not listed publicly. Call ahead to ask whether a specific consultant is available.</p>
       </div>
     </div>
   </div>
@@ -104,12 +107,12 @@
 
 <section id="services" class="alt">
   <div class="wrap">
-    <h2>Medical services</h2>
+    <h2 data-i18n="svcH">Medical services</h2>
     <div class="list">
-      <div><h3>General and internal medicine</h3><p>High blood pressure, diabetes and blood sugar management, and fevers of all kinds.</p></div>
-      <div><h3>Organ-specific consultations</h3><p>Heart, liver and digestive, kidney and lung conditions.</p></div>
-      <div><h3>Check-ups and family care</h3><p>General health check-ups, plus paediatric and maternity care.</p></div>
-      <div><h3>Diagnostics and support</h3><p>Laboratory tests, X-ray, and basic pharmacy and nursing support.</p></div>
+      <div><h3 data-i18n="svc1H">General and internal medicine</h3><p data-i18n="svc1P">High blood pressure, diabetes and blood sugar management, and fevers of all kinds.</p></div>
+      <div><h3 data-i18n="svc2H">Organ-specific consultations</h3><p data-i18n="svc2P">Heart, liver and digestive, kidney and lung conditions.</p></div>
+      <div><h3 data-i18n="svc3H">Check-ups and family care</h3><p data-i18n="svc3P">General health check-ups, plus paediatric and maternity care.</p></div>
+      <div><h3 data-i18n="svc4H">Diagnostics and support</h3><p data-i18n="svc4P">Laboratory tests, X-ray, and basic pharmacy and nursing support.</p></div>
     </div>
   </div>
 </section>
@@ -117,21 +120,21 @@
 <section id="facilities">
   <div class="wrap two">
     <div>
-      <h2>Facilities</h2>
+      <h2 data-i18n="facH">Facilities</h2>
       <ul class="plain">
-        <li>Air-conditioned consultation room with X-ray viewing box and BP monitoring</li>
-        <li>Air-conditioned waiting lounge with seating</li>
-        <li>On-site laboratory and X-ray</li>
-        <li>Payment by cash, debit card and UPI or NFC mobile payment</li>
+        <li data-i18n="fac1">Air-conditioned consultation room with X-ray viewing box and BP monitoring</li>
+        <li data-i18n="fac2">Air-conditioned waiting lounge with seating</li>
+        <li data-i18n="fac3">On-site laboratory and X-ray</li>
+        <li data-i18n="fac4">Payment by cash, debit card and UPI or NFC mobile payment</li>
       </ul>
     </div>
     <div>
-      <h2>Accessibility</h2>
+      <h2 data-i18n="accH">Accessibility</h2>
       <ul class="plain">
-        <li>Wheelchair-accessible entrance and exit</li>
-        <li>Wheelchair-accessible parking</li>
-        <li>Wheelchair-accessible seating</li>
-        <li>Wheelchair-accessible restroom</li>
+        <li data-i18n="acc1">Wheelchair-accessible entrance and exit</li>
+        <li data-i18n="acc2">Wheelchair-accessible parking</li>
+        <li data-i18n="acc3">Wheelchair-accessible seating</li>
+        <li data-i18n="acc4">Wheelchair-accessible restroom</li>
       </ul>
     </div>
   </div>
@@ -139,29 +142,30 @@
 
 <section id="timings" class="alt">
   <div class="wrap">
-    <h2>Consultation timings</h2>
+    <h2 data-i18n="timeH">Consultation timings</h2>
     <table>
-      <tr><th>Monday to Saturday</th><td>9:00 AM – 12:00 PM<br>6:00 PM – 8:00 PM</td></tr>
-      <tr><th>12:00 PM – 6:00 PM</th><td>Closed</td></tr>
-      <tr><th>Sunday</th><td>Morning hours (9:00 AM – 12:00 PM). Call to confirm.</td></tr>
+      <tr><th data-i18n="timeR1H">Monday to Saturday</th><td data-i18n="timeR1D">9:00 AM – 12:00 PM<br>6:00 PM – 8:00 PM</td></tr>
+      <tr><th data-i18n="timeR2H">12:00 PM – 6:00 PM</th><td data-i18n="timeR2D">Closed</td></tr>
+      <tr><th data-i18n="timeR3H">Sunday</th><td data-i18n="timeR3D">Morning hours (9:00 AM – 12:00 PM). Call to confirm.</td></tr>
     </table>
-    <p class="note">Walk-ins are welcome during clinic hours. Calling ahead helps you check the queue and confirm the doctor is in.</p>
+    <p class="note" data-i18n="timeNote">Walk-ins are welcome during clinic hours. Calling ahead helps you check the queue and confirm the doctor is in.</p>
   </div>
 </section>
 
 <section id="gallery">
   <div class="wrap">
-    <h2>Gallery</h2>
+    <h2 data-i18n="galH">Gallery</h2>
     <div class="gallery">
-      <figure><img src="hospital-exterior.jpg" width="335" height="597" loading="lazy" alt="Hospital entrance with ramp and handrails"><figcaption>Entrance with ramp</figcaption></figure>
-      <figure><img src="waiting-hall.jpg" width="545" height="563" loading="lazy" alt="Air-conditioned hall with seating for patients"><figcaption>Seating hall</figcaption></figure>
-      <figure><img src="photo1.jpg" width="800" height="600" loading="lazy" alt="Reception"><figcaption>Reception</figcaption></figure>
-      <figure><img src="photo2.jpg" width="800" height="600" loading="lazy" alt="Waiting Hall"><figcaption>Waiting Hall</figcaption></figure>
-      <figure><img src="photo3.jpg" width="800" height="600" loading="lazy" alt="Doctor's CheckUp Room"><figcaption>Doctor's CheckUp Room</figcaption></figure>
-      <figure><img src="photo4.jpg" width="800" height="600" loading="lazy" alt="Hospital Entrance"><figcaption>Hospital Entrance</figcaption></figure>
-      <figure><img src="Hospital-Outside.jpg" width="800" height="600" loading="lazy" alt="Hospital-Outside"><figcaption>Hospital-Outside</figcaption></figure>
+      <figure><img src="hospital-exterior.jpg" width="335" height="597" loading="lazy" alt="Hospital entrance with ramp and handrails" data-i18n-attr="alt:gal1Alt"><figcaption data-i18n="gal1Cap">Entrance with ramp</figcaption></figure>
+      <figure><img src="waiting-hall.jpg" width="545" height="563" loading="lazy" alt="Air-conditioned hall with seating for patients" data-i18n-attr="alt:altHall"><figcaption data-i18n="gal2Cap">Seating hall</figcaption></figure>
+      <figure><img src="photo1.jpg" width="800" height="600" loading="lazy" alt="Reception" data-i18n-attr="alt:altReception"><figcaption data-i18n="gal3Cap">Reception</figcaption></figure>
+      <figure><img src="photo2.jpg" width="800" height="600" loading="lazy" alt="Waiting Hall" data-i18n-attr="alt:altWaiting"><figcaption data-i18n="gal4Cap">Waiting Hall</figcaption></figure>
+      <figure><img src="photo3.jpg" width="800" height="600" loading="lazy" alt="Doctor's CheckUp Room" data-i18n-attr="alt:altCheckup"><figcaption data-i18n="gal5Cap">Doctor's CheckUp Room</figcaption></figure>
+      <figure><img src="photo4.jpg" width="800" height="600" loading="lazy" alt="Hospital Entrance" data-i18n-attr="alt:altEntrance"><figcaption data-i18n="gal6Cap">Hospital Entrance</figcaption></figure>
+      <figure><img src="Hospital-Outside.jpg" width="800" height="600" loading="lazy" alt="Hospital-Outside" data-i18n-attr="alt:altOutside"><figcaption data-i18n="gal7Cap">Hospital-Outside</figcaption></figure>
       <!-- TO ADD A NEW PHOTO: upload the image to the repository root, then copy the line below,
            remove the comment marks, and change src, width, height, alt and the caption.
+           (A new photo will show its English caption in Telugu mode until you add a Telugu line for it in lang.js.)
       <figure><img src="your-photo.jpg" width="800" height="600" loading="lazy" alt="Describe the photo"><figcaption>Caption</figcaption></figure>
       -->
     </div>
@@ -170,69 +174,76 @@
 
 <section id="videos" class="alt">
   <div class="wrap">
-    <h2>Health talks on YouTube</h2>
-    <p class="vlead">Dr. T. Srinivasa Rao shares health information on his YouTube channel. Watch a few videos here, or visit the channel for more.</p>
+    <h2 data-i18n="vidH">Health talks on YouTube</h2>
+    <p class="vlead" data-i18n="vidLead">Dr. T. Srinivasa Rao shares health information on his YouTube channel. Watch a few videos here, or visit the channel for more.</p>
     <div class="videos">
       <figure class="video">
-        <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/mKaVzilcfIo" title="Dr. T. Srinivasa Rao, video 1" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <figcaption>Video 1 <a href="https://www.youtube.com/watch?v=mKaVzilcfIo" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+        <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/mKaVzilcfIo" title="Dr. T. Srinivasa Rao, video 1" data-i18n-attr="title:vid1Title" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <figcaption><span data-i18n="vid1">Video 1</span> <a href="https://www.youtube.com/watch?v=mKaVzilcfIo" target="_blank" rel="noopener" data-i18n="vidWatch">Watch on YouTube</a></figcaption>
       </figure>
       <figure class="video">
-        <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/QRAhZMX4AGg" title="Dr. T. Srinivasa Rao, video 2" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <figcaption>Video 2 <a href="https://www.youtube.com/watch?v=QRAhZMX4AGg" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+        <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/QRAhZMX4AGg" title="Dr. T. Srinivasa Rao, video 2" data-i18n-attr="title:vid2Title" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <figcaption><span data-i18n="vid2">Video 2</span> <a href="https://www.youtube.com/watch?v=QRAhZMX4AGg" target="_blank" rel="noopener" data-i18n="vidWatch">Watch on YouTube</a></figcaption>
       </figure>
       <figure class="video">
-        <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/uqCEYoowG00" title="Dr. T. Srinivasa Rao, video 3" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-        <figcaption>Video 3 <a href="https://www.youtube.com/watch?v=uqCEYoowG00" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+        <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/uqCEYoowG00" title="Dr. T. Srinivasa Rao, video 3" data-i18n-attr="title:vid3Title" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+        <figcaption><span data-i18n="vid3">Video 3</span> <a href="https://www.youtube.com/watch?v=uqCEYoowG00" target="_blank" rel="noopener" data-i18n="vidWatch">Watch on YouTube</a></figcaption>
       </figure>
       <!-- TO ADD A VIDEO: copy one <figure class="video"> block above, then replace the code after /embed/
            and after watch?v= with the new video's code (the letters after youtu.be/ in its link). -->
     </div>
-    <p style="margin-top:24px"><a class="btn yt" href="https://www.youtube.com/@drsrinivastaneti" target="_blank" rel="noopener">Visit the YouTube channel</a></p>
+    <p style="margin-top:24px"><a class="btn yt" href="https://www.youtube.com/@drsrinivastaneti" target="_blank" rel="noopener" data-i18n="vidChannel">Visit the YouTube channel</a></p>
   </div>
 </section>
 
 <section id="faq">
   <div class="wrap">
-    <h2>Patient questions</h2>
-    <details><summary>Is this a 24/7 emergency hospital?</summary><p>No. It runs morning and evening clinic hours and is not a 24-hour critical care centre. In an emergency, call 108 for an ambulance or go to the nearest emergency hospital.</p></details>
-    <details><summary>Do I need to book in advance?</summary><p>Walk-ins are standard during clinic hours. Calling ahead is recommended to check the queue and confirm the doctor is in.</p></details>
-    <details><summary>Is the building accessible for elderly or mobility-impaired patients?</summary><p>Yes. The entrance, parking, seating and restroom are all wheelchair accessible.</p></details>
-    <details><summary>Are digital payments accepted?</summary><p>Yes. Debit cards and UPI or NFC mobile payments are accepted along with cash.</p></details>
+    <h2 data-i18n="faqH">Patient questions</h2>
+    <details><summary data-i18n="faq1Q">Is this a 24/7 emergency hospital?</summary><p data-i18n="faq1A">No. It runs morning and evening clinic hours and is not a 24-hour critical care centre. In an emergency, call 108 for an ambulance or go to the nearest emergency hospital.</p></details>
+    <details><summary data-i18n="faq2Q">Do I need to book in advance?</summary><p data-i18n="faq2A">Walk-ins are standard during clinic hours. Calling ahead is recommended to check the queue and confirm the doctor is in.</p></details>
+    <details><summary data-i18n="faq3Q">Is the building accessible for elderly or mobility-impaired patients?</summary><p data-i18n="faq3A">Yes. The entrance, parking, seating and restroom are all wheelchair accessible.</p></details>
+    <details><summary data-i18n="faq4Q">Are digital payments accepted?</summary><p data-i18n="faq4A">Yes. Debit cards and UPI or NFC mobile payments are accepted along with cash.</p></details>
   </div>
 </section>
 
 <section id="contact" class="alt">
   <div class="wrap two">
     <div>
-      <h2>Request an appointment</h2>
+      <h2 data-i18n="formH">Request an appointment</h2>
       <form id="apptForm" novalidate>
-        <div><label for="name">Your name</label><input id="name" autocomplete="name" required><span class="err" data-for="name"></span></div>
-        <div><label for="phone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" required><span class="err" data-for="phone"></span></div>
-        <div><label for="slot">Preferred time</label>
-          <select id="slot"><option>Morning (9 AM – 12 PM)</option><option>Evening (6 PM – 8 PM)</option></select></div>
-        <div><label for="reason">Reason for visit (optional)</label><textarea id="reason" rows="3"></textarea></div>
-        <button class="btn" type="submit">Send on WhatsApp</button>
-        <p class="note">This opens WhatsApp with your details filled in. The clinic will reply to confirm a time.</p>
+        <div><label for="name" data-i18n="lblName">Your name</label><input id="name" autocomplete="name" required><span class="err" data-for="name"></span></div>
+        <div><label for="phone" data-i18n="lblPhone">Mobile number</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" data-i18n-attr="placeholder:phPhone" required><span class="err" data-for="phone"></span></div>
+        <div><label for="slot" data-i18n="lblSlot">Preferred time</label>
+          <select id="slot"><option value="Morning (9 AM – 12 PM)" data-i18n="optMorning">Morning (9 AM – 12 PM)</option><option value="Evening (6 PM – 8 PM)" data-i18n="optEvening">Evening (6 PM – 8 PM)</option></select></div>
+        <div><label for="reason" data-i18n="lblReason">Reason for visit (optional)</label><textarea id="reason" rows="3"></textarea></div>
+        <button class="btn" type="submit" data-i18n="btnSend">Send on WhatsApp</button>
+        <p class="note" data-i18n="formNote">This opens WhatsApp with your details filled in. The clinic will reply to confirm a time.</p>
       </form>
-      <p class="emergency"><strong>In an emergency</strong>, call 108 for an ambulance. This clinic is not open 24 hours.</p>
+      <p class="emergency" data-i18n="emerg"><strong>In an emergency</strong>, call 108 for an ambulance. This clinic is not open 24 hours.</p>
     </div>
     <div>
-      <h2>Find us</h2>
+      <h2 data-i18n="findH">Find us</h2>
       <address style="font-style:normal">
-        <p>Sri Srinivasa Hospital<br>Door No. 1-37-15, Ward 30, Ambedkar Nagar<br>Opposite Bus Stand, KN Road<br>Tadepalligudem, Andhra Pradesh 534101</p>
-        <p style="margin-top:12px">Phone: <a href="tel:7013037907">7013037907</a><br>
-        Email: <a href="mailto:drtsrinivas@doctor.com">drtsrinivas@doctor.com</a></p>
+        <p data-i18n="addr">Sri Srinivasa Hospital<br>Door No. 1-37-15, Ward 30, Ambedkar Nagar<br>Opposite Bus Stand, KN Road<br>Tadepalligudem, Andhra Pradesh 534101</p>
+        <p style="margin-top:12px"><span data-i18n="phoneLbl">Phone:</span> <a href="tel:7013037907">7013037907</a><br>
+        <span data-i18n="emailLbl">Email:</span> <a href="mailto:drtsrinivas@doctor.com">drtsrinivas@doctor.com</a></p>
       </address>
-      <p style="margin-top:16px"><a class="btn ghost" href="https://www.google.com/maps?cid=8363493504795922232" target="_blank" rel="noopener">Open in Google Maps</a>
-      <a class="btn ghost" href="https://www.google.com/maps?cid=8363493504795922232" target="_blank" rel="noopener">Read Google reviews</a></p>
+      <p style="margin-top:16px"><a class="btn ghost" href="https://www.google.com/maps?cid=8363493504795922232" target="_blank" rel="noopener" data-i18n="btnMaps">Open in Google Maps</a>
+      <a class="btn ghost" href="https://www.google.com/maps?cid=8363493504795922232" target="_blank" rel="noopener" data-i18n="btnReviews">Read Google reviews</a></p>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap">© <span id="yr">2026</span> Sri Srinivasa Hospital, Tadepalligudem. Information on this site is general and does not replace a doctor's advice.</div></footer>
-<a class="wa" href="https://wa.me/918818220889?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+<footer><div class="wrap">© <span id="yr">2026</span> <span data-i18n="footer">Sri Srinivasa Hospital, Tadepalligudem. Information on this site is general and does not replace a doctor's advice.</span></div></footer>
+
+<!-- Floating language button (left side; WhatsApp stays on the right). One click switches English <-> Telugu. -->
+<button class="lang" id="langBtn" type="button" aria-label="Switch language to Telugu">
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20a15 15 0 0 1 0-20"/></svg>
+  <span id="langLabel" lang="te">తెలుగు</span>
+</button>
+<a class="wa" href="https://wa.me/918818220889?text=Hello%2C%20I%20would%20like%20to%20ask%20about%20an%20appointment." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" data-i18n-attr="aria-label:waLabel" data-wa-msg="waMsg">WhatsApp</a>
 <script src="main.js" defer></script>
+<script src="lang.js" defer></script>
 </body>
 </html>

@@ -4,10 +4,18 @@ Static HTML/CSS/JS site. No build step.
 
 ## Structure
 - `index.html` – all sections and SEO/structured data
-- `style.css` – design tokens at the top (colours, fonts)
-- Videos: edit the "videos" section in `index.html` (comment inside explains how to add one).
+- `style.css` – design tokens at the top (colours, fonts); Telugu-mode rules at the bottom
 - `main.js` – mobile menu, open/closed status, form validation + WhatsApp hand-off
-- repository root – `logo.png` (logo with hospital name), `favicon.png` (browser-tab icon) and hospital photos (JPG). Everything sits in the root, and `index.html` loads `style.css`, `main.js`, `logo.png` and the photos by plain file name.
+- `lang.js` – English / Telugu switcher (floating button, bottom-left)
+- Videos: edit the "videos" section in `index.html` (comment inside explains how to add one).
+- repository root – `logo.png` (English logo), `telugu-logo.jpg` (Telugu logo, shown in Telugu mode), `favicon.png` and hospital photos (JPG). Everything sits in the root.
+
+## Language switch (English / Telugu)
+- English text stays in `index.html`. Every translatable element has `data-i18n="key"` (or `data-i18n-attr="alt:key"` for alt/aria-label/title/placeholder).
+- Telugu text lives in `lang.js` (object `TE`) under the same key.
+- To translate something new: add `data-i18n="myKey"` in `index.html` and `myKey: "..."` in `lang.js`.
+- The visitor's choice is remembered in the browser. A link ending in `?lang=te` opens the Telugu version directly (useful for WhatsApp / Google Business Profile links).
+- Telugu fonts (Noto Sans Telugu, Noto Serif Telugu) load from Google Fonts only when Telugu text is shown.
 
 ## Run locally
 Open `index.html` in a browser, or run `python3 -m http.server` in this folder and visit http://localhost:8000.
@@ -23,6 +31,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 - Replace the low-resolution photos with higher-resolution originals (same file names). Add consultation-room and lab photos.
 - Confirm Sunday hours with the clinic and update `index.html` (timings section and `main.js`).
 - Update the "4.8 / 460+ reviews" line from the live Google listing.
+- Have a Telugu speaker at the clinic proofread the Telugu text in `lang.js`.
 
 ## Testing checklist
 - [ ] Phone numbers dial on a mobile (header, hero, contact)
@@ -34,3 +43,5 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 - [ ] Google Maps link opens the correct location
 - [ ] Lighthouse: Performance, Accessibility, SEO above 90
 - [ ] Rich Results Test passes for the structured data
+- [ ] Language button switches English <-> Telugu; logo changes; no text overlaps at 360px, tablet and desktop widths
+- [ ] Everything above still works in Telugu mode
