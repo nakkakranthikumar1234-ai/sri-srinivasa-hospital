@@ -94,8 +94,9 @@ footer{background:var(--ink);color:#d7e5e2;padding:28px 0;font-size:.9rem}
 footer a{color:#fff}
 .wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#1f9d55;color:#fff;border-radius:999px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 
-/* language button: floats bottom-left, opposite the WhatsApp button */
-.lang{position:fixed;left:18px;bottom:18px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:46px;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:999px;padding:9px 18px;font:600 1rem/1.5 var(--sans);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+/* language button: floats on the right edge, directly above the WhatsApp button.
+   To move it elsewhere change right/bottom here (e.g. top:80px;bottom:auto to put it under the header). */
+.lang{position:fixed;right:18px;bottom:82px;z-index:30;display:inline-flex;align-items:center;gap:8px;min-height:46px;background:var(--ink);color:#fff;border:2px solid #fff;border-radius:999px;padding:9px 18px;font:600 1rem/1.5 var(--sans);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .lang:hover{background:var(--teal-dark)}
 .lang svg{flex:none}
 
@@ -110,7 +111,7 @@ footer a{color:#fff}
   .brand img{height:34px}
   .doctor{flex-direction:column;align-items:flex-start}
   section{padding:44px 0}
-  footer{padding-bottom:84px} /* keeps the footer text clear of the two floating buttons */
+  footer{padding-bottom:132px} /* keeps the footer text clear of the two stacked floating buttons */
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 

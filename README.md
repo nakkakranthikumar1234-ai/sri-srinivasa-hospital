@@ -6,7 +6,7 @@ Static HTML/CSS/JS site. No build step.
 - `index.html` – all sections and SEO/structured data
 - `style.css` – design tokens at the top (colours, fonts); Telugu-mode rules at the bottom
 - `main.js` – mobile menu, open/closed status, form validation + WhatsApp hand-off
-- `lang.js` – English / Telugu switcher (floating button, bottom-left)
+- `lang.js` – English / Telugu switcher (floating button, right side above the WhatsApp button)
 - Videos: edit the "videos" section in `index.html` (comment inside explains how to add one).
 - repository root – `logo.png` (English logo), `telugu-logo.jpg` (Telugu logo, shown in Telugu mode), `favicon.png` and hospital photos (JPG). Everything sits in the root.
 
